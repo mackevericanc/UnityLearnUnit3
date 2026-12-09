@@ -4,12 +4,16 @@ public class PlayerController : MonoBehaviour
 {
     private Rigidbody playerRb;
     public InputAction jumpaction;
+    public float jumpForce = 10f;
+    public float gravitymodifier;
+    public bool isOnGround=true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         
         playerRb = GetComponent<Rigidbody>();
-        
+        Physics.gravity *= gravitymodifier;
+
 
         jumpaction.Enable();    
     }
@@ -17,9 +21,15 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-       if (jumpaction.triggered)
+       if (jumpaction.triggered && isOnGround)
         {
-            playerRb.AddForce(Vector3.up * 10, ForceMode.Impulse);
+            playerRb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            isOnGround = false;
         } 
     }
+    private void OnCollisionEnter(Collision collision)
+    {
+        isOnGround = true;
+    }
 }
+
